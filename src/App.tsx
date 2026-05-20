@@ -1,15 +1,17 @@
 // SPDX-FileCopyrightText: Copyright Orangebot, Inc. and Medplum contributors
 // SPDX-License-Identifier: Apache-2.0
 import { AppShell, ErrorBoundary, Loading, Logo, useMedplum, useMedplumProfile } from '@medplum/react';
-import { IconUser } from '@tabler/icons-react';
+import { IconLayoutDashboard, IconUser, IconUserPlus } from '@tabler/icons-react';
 import { Suspense } from 'react';
 import type { JSX } from 'react';
 import { Route, Routes } from 'react-router';
 import { PatientHistory } from './components/PatientHistory';
 import { PatientOverview } from './components/PatientOverview';
 import { Timeline } from './components/Timeline';
+import { DashboardPage } from './pages/DashboardPage';
 import { HomePage } from './pages/HomePage';
 import { LandingPage } from './pages/LandingPage';
+import { PatientIntakePage } from './pages/PatientIntakePage';
 import { PatientPage } from './pages/PatientPage';
 import { ResourcePage } from './pages/ResourcePage';
 import { ResourceCreatePage } from './pages/ResourceCreatePage';
@@ -29,7 +31,11 @@ export function App(): JSX.Element | null {
       menus={[
         {
           title: 'My Links',
-          links: [{ icon: <IconUser />, label: 'Patients', href: '/' }],
+          links: [
+            { icon: <IconLayoutDashboard />, label: 'Dashboard', href: '/dashboard' },
+            { icon: <IconUser />, label: 'Patients', href: '/' },
+            { icon: <IconUserPlus />, label: 'New Intake', href: '/Patient/intake' },
+          ],
         },
       ]}
     >
@@ -37,8 +43,10 @@ export function App(): JSX.Element | null {
         <Suspense fallback={<Loading />}>
           <Routes>
             <Route path="/" element={profile ? <HomePage /> : <LandingPage />} />
+            <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/signin" element={<SignInPage />} />
             <Route path="/Patient/new" element={<ResourceCreatePage />} />
+            <Route path="/Patient/intake" element={<PatientIntakePage />} />
             <Route path="/Patient/:id" element={<PatientPage />}>
               <Route index element={<PatientOverview />} />
               <Route path="overview" element={<PatientOverview />} />

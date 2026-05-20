@@ -17,6 +17,22 @@ const medplum = new MedplumClient({
 });
 
 const theme = createTheme({
+  primaryColor: 'ayurveda',
+  primaryShade: 8,
+  colors: {
+    ayurveda: [
+      '#eaf4ee',
+      '#cfe3d6',
+      '#a8cdb5',
+      '#7fb693',
+      '#5ba175',
+      '#418c5e',
+      '#2f7b4d',
+      '#23663f',
+      '#1c5234',
+      '#143d27',
+    ],
+  },
   headings: {
     sizes: {
       h1: {
